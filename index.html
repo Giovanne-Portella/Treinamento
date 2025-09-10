@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação: Otimizando Processos de Trabalho</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-medium: #161b22;
+            --border-color: #30363d;
+            --text-light: #e6edf3;
+            --text-medium: #c9d1d9;
+            --text-dark: #8b949e;
+            --accent-green: #238636;
+            --highlight-green: #3fb950;
+            --accent-blue: #58a6ff;
+            --accent-purple: #bc8cff;
+        }
+
+        body, html {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #010409;
+        }
+
+        .font-mono {
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        #presentation-root {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            transform-origin: top left;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            color: var(--text-medium);
+        }
+
+        #presentation-root:fullscreen {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out;
+            z-index: 1;
+            box-sizing: border-box;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .card {
+            background-color: var(--bg-medium);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+        .card:hover {
+            border-color: var(--accent-blue);
+        }
+        .code-style {
+            background-color: rgba(139, 148, 158, 0.2);
+            color: var(--text-light);
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 90%;
+            border-radius: 6px;
+            font-family: 'Source Code Pro', monospace;
+        }
+        .text-green { color: var(--highlight-green); }
+        .text-blue { color: var(--accent-blue); }
+        .text-purple { color: var(--accent-purple); }
+        .text-medium { color: var(--text-medium); }
+        
+        #navigation-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-medium);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 50px;
+            z-index: 1001;
+        }
+        .nav-btn {
+            background: none; border: none; color: var(--text-medium); font-size: 20px;
+            cursor: pointer; padding: 0 12px; transition: color 0.2s;
+        }
+        .nav-btn:hover { color: var(--text-light); }
+        #slide-counter {
+            color: var(--text-medium); font-size: 16px; font-weight: 500;
+            padding: 0 15px; min-width: 60px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="presentation-root">
+    
+    <div class="slide items-center text-center">
+        <div class="mb-8"><i class="fas fa-rocket text-green text-6xl"></i></div>
+        <h1 class="font-mono text-7xl font-bold text-light mb-4">Transforme Sua Forma de Trabalhar</h1>
+        <h2 class="text-3xl font-light text-medium max-w-4xl">Como pequenas melhorias podem revolucionar a sua produtividade diária</h2>
+        <div class="h-px w-24 bg-border-color my-10"></div>
+    </div>
+
+    <div class="slide">
+        <h1 class="text-5xl font-bold text-light mb-12">A rotina que consome o nosso tempo</h1>
+        <div class="grid grid-cols-2 gap-8 z-10">
+            <div class="card p-6 flex items-start"><div class="text-purple text-4xl mr-5 w-12 text-center"><i class="fas fa-file-excel"></i></div><div><h3 class="text-2xl font-semibold text-light mb-2">Relatórios Manuais</h3><p class="text-lg text-medium">Compilar dados de várias fontes numa planilha, toda semana, da mesma forma.</p></div></div>
+            <div class="card p-6 flex items-start"><div class="text-purple text-4xl mr-5 w-12 text-center"><i class="fas fa-sync-alt"></i></div><div><h3 class="text-2xl font-semibold text-light mb-2">Atualizações com muitos passos</h3><p class="text-lg text-medium">Seguir um longo checklist para publicar uma nova versão de um sistema ou documento.</p></div></div>
+            <div class="card p-6 flex items-start"><div class="text-purple text-4xl mr-5 w-12 text-center"><i class="fas fa-headset"></i></div><div><h3 class="text-2xl font-semibold text-light mb-2">Responder às mesmas perguntas</h3><p class="text-lg text-medium">Escrever a mesma resposta para as dúvidas frequentes de clientes ou colegas.</p></div></div>
+            <div class="card p-6 flex items-start"><div class="text-purple text-4xl mr-5 w-12 text-center"><i class="fas fa-copy"></i></div><div><h3 class="text-2xl font-semibold text-light mb-2">Copiar & Colar entre sistemas</h3><p class="text-lg text-medium">Transferir informações de um programa para o outro, campo por campo.</p></div></div>
+        </div>
+    </div>
+    
+    <div class="slide flex-row items-center">
+        <div class="w-3/5">
+            <h1 class="text-5xl font-bold text-light mb-4">O Custo Oculto da Repetição</h1>
+            <p class="text-2xl text-medium mt-6">Este trabalho manual não é apenas "chato". Ele impede o crescimento e a inovação ao consumir os nossos recursos mais valiosos:</p>
+            <ul class="text-2xl mt-8 space-y-4">
+                <li class="flex items-center"><i class="fas fa-minus-circle text-red-400 text-xl mr-4"></i>O nosso <code class="code-style">Tempo</code></li>
+                <li class="flex items-center"><i class="fas fa-minus-circle text-red-400 text-xl mr-4"></i>O nosso <code class="code-style">Foco</code></li>
+                <li class="flex items-center"><i class="fas fa-minus-circle text-red-400 text-xl mr-4"></i>A nossa <code class="code-style">Motivação</code></li>
+            </ul>
+        </div>
+        <div class="w-2/5 flex items-center justify-center h-full">
+            <i class="fas fa-hourglass-half text-red-500/50 text-9xl" style="font-size: 15rem;"></i>
+        </div>
+    </div>
+
+    <div class="slide items-center text-center bg-medium">
+        <h1 class="text-5xl font-bold text-light mb-12">O Futuro do Trabalho: <span class="text-green">Foco no Valor</span></h1>
+        <p class="text-3xl text-medium z-10">Imagine delegar as tarefas repetitivas e focar no que realmente importa.</p>
+        <div class="grid grid-cols-3 gap-8 z-10 mt-12 w-full max-w-7xl">
+            <div class="card p-8"><div class="text-blue text-5xl mb-4"><i class="fas fa-brain"></i></div><h3 class="text-2xl font-semibold text-light mb-3">Trabalho Estratégico</h3><p class="text-lg text-medium">Mais tempo para resolver problemas complexos e inovar.</p></div>
+            <div class="card p-8"><div class="text-blue text-5xl mb-4"><i class="fas fa-bullseye"></i></div><h3 class="text-2xl font-semibold text-light mb-3">Resultados Precisos</h3><p class="text-lg text-medium">Redução de erros humanos e maior qualidade nas entregas.</p></div>
+            <div class="card p-8"><div class="text-blue text-5xl mb-4"><i class="fas fa-user-plus"></i></div><h3 class="text-2xl font-semibold text-light mb-3">Melhor Atendimento</h3><p class="text-lg text-medium">Mais disponibilidade e agilidade para ajudar clientes e colegas.</p></div>
+        </div>
+    </div>
+    
+    <div class="slide flex-row items-center">
+        <div class="w-2/5 flex items-center justify-center h-full">
+             <i class="fas fa-search-plus text-blue/50 text-9xl" style="font-size: 15rem;"></i>
+        </div>
+        <div class="w-3/5">
+            <h1 class="text-5xl font-bold text-light mb-4">Como Identificar Oportunidades</h1>
+            <p class="text-2xl text-medium mt-6">As melhores ideias de automação nascem das nossas rotinas:</p>
+            <ul class="text-2xl text-light mt-8 space-y-6">
+                <li><strong class="text-blue">O "Ctrl+C, Ctrl+V":</strong> Onde é que você mais copia e cola informações?</li>
+                <li><strong class="text-blue">O Checklist Mental:</strong> Quais são os passos que você segue de memória para fazer uma tarefa?</li>
+                <li><strong class="text-blue">O "Déjà vu":</strong> Qual é a tarefa que o faz pensar "já fiz isto antes"?</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide items-center">
+        <h1 class="text-5xl font-bold text-light text-center mb-10">Potencializando o Suporte: <span class="text-green">A Força da Unificação</span></h1>
+        <div class="flex flex-row items-center justify-center w-full max-w-7xl">
+            <div class="w-2/5 space-y-4">
+                <h2 class="text-3xl text-center text-medium mb-4">Ferramentas Isoladas</h2>
+                <div class="card p-4 flex items-center"><i class="fas fa-paper-plane text-purple text-2xl w-10 text-center mr-4"></i><span><strong>Postman:</strong> Para testar APIs</span></div>
+                <div class="card p-4 flex items-center"><i class="fas fa-database text-purple text-2xl w-10 text-center mr-4"></i><span><strong>SQL Server:</strong> Para consultar dados</span></div>
+                <div class="card p-4 flex items-center"><i class="fas fa-comments text-purple text-2xl w-10 text-center mr-4"></i><span><strong>Invenio:</strong> Para analisar e ajustar chatbots</span></div>
+            </div>
+            
+            <div class="w-1/5 text-center text-7xl text-border-color font-thin">&rarr;</div>
+
+            <div class="w-2/5">
+                 <h2 class="text-3xl text-center text-medium mb-4">Ecossistema Unificado</h2>
+                 <div class="card p-6 border-green">
+                    <div class="text-center mb-4"><i class="fas fa-laptop-code text-green text-5xl"></i><h3 class="text-2xl font-semibold text-light mt-2">VS Code</h3></div>
+                    <p class="text-lg text-center text-medium">Consultas <code class="code-style">SQL</code> + Testes de <code class="code-style">API</code> + Scripts de <code class="code-style">Automação</code>... <strong class="text-light">num só lugar</strong>.</p>
+                    <p class="text-center text-green mt-4 font-semibold">Mais Versatilidade, Mais Velocidade.</p>
+                 </div>
+            </div>
+        </div>
+        <p class="text-xl text-center mt-10 text-dark italic">Ao unir forças, uma análise que demorava horas pode ser feita em minutos.</p>
+    </div>
+
+    <div class="slide items-center">
+         <h1 class="text-5xl font-bold text-light text-center mb-4">Que Ferramentas Usar?</h1>
+         <p class="text-2xl font-light text-medium text-center mb-12">A solução não precisa ser complexa. Comece com o que você já conhece.</p>
+        <div class="grid grid-cols-3 gap-8 w-full max-w-7xl">
+            <div class="card p-8 text-center"><i class="fas fa-file-excel text-green text-5xl mb-4"></i><h3 class="text-2xl font-semibold text-light">Planilhas Avançadas</h3><p class="mt-2 text-lg text-medium">Use <code class="code-style">Fórmulas</code>, <code class="code-style">Tabelas Dinâmicas</code> e <code class="code-style">Macros</code> para automatizar relatórios.</p></div>
+            <div class="card p-8 text-center"><i class="fas fa-puzzle-piece text-purple text-5xl mb-4"></i><h3 class="text-2xl font-semibold text-light">Ferramentas No-Code</h3><p class="mt-2 text-lg text-medium">Use <code class="code-style">Zapier</code>, <code class="code-style">Make</code> ou <code class="code-style">Power Automate</code> para conectar as suas aplicações.</p></div>
+            <div class="card p-8 text-center"><i class="fas fa-project-diagram text-blue text-5xl mb-4"></i><h3 class="text-2xl font-semibold text-light">Melhoria de Processos</h3><p class="mt-2 text-lg text-medium">Às vezes, a melhor "ferramenta" é <code class="code-style">redesenhar</code> e simplificar o fluxo de trabalho.</p></div>
+        </div>
+    </div>
+
+    <div class="slide items-center text-center">
+        <h1 class="text-5xl font-bold text-light mb-12">O Seu Primeiro Passo</h1>
+        <div class="flex items-center justify-center w-full my-6">
+            <div class="card p-8 flex-grow text-center"><div class="text-blue text-5xl mb-4"><i class="fas fa-lightbulb"></i></div><h3 class="text-2xl font-semibold">1. Identifique</h3><p class="text-lg text-medium mt-2">Escolha UMA tarefa pequena e repetitiva.</p></div>
+            <div class="text-5xl text-border-color mx-8">&rarr;</div>
+            <div class="card p-8 flex-grow text-center"><div class="text-blue text-5xl mb-4"><i class="fas fa-pencil-ruler"></i></div><h3 class="text-2xl font-semibold">2. Desenhe</h3><p class="text-lg text-medium mt-2">Pense numa solução simples para ela.</p></div>
+            <div class="text-5xl text-border-color mx-8">&rarr;</div>
+            <div class="card p-8 flex-grow text-center"><div class="text-blue text-5xl mb-4"><i class="fas fa-check-circle"></i></div><h3 class="text-2xl font-semibold">3. Implemente</h3><p class="text-lg text-medium mt-2">Coloque em prática e meça o resultado.</p></div>
+        </div>
+    </div>
+
+    <div class="slide items-center text-center">
+        <div class="mb-8"><i class="fas fa-award text-green text-6xl"></i></div>
+        <h1 class="font-mono text-7xl font-bold text-light mb-4">Comece Pequeno, Pense Grande</h1>
+        <h2 class="text-3xl font-light text-medium max-w-4xl mb-12">A jornada da produtividade começa com um único passo.</h2>
+        <div class="card p-8 mt-8 w-full max-w-3xl border-green">
+            <h3 class="text-2xl font-semibold text-light mb-3">Seu Desafio Para Esta Semana:</h3>
+            <p class="text-xl text-green">Qual é a automação que libertaria mais tempo para si e para os seus colegas?</p>
+        </div>
+    </div>
+
+</div>
+
+<div id="navigation-controls">
+    <button class="nav-btn" id="prevBtn" title="Anterior (Seta Esquerda)"><i class="fas fa-chevron-left"></i></button>
+    <div id="slide-counter"></div>
+    <button class="nav-btn" id="nextBtn" title="Próximo (Seta Direita)"><i class="fas fa-chevron-right"></i></button>
+    <button class="nav-btn" id="fullscreenBtn" title="Tela Cheia (F11)"><i class="fas fa-expand"></i></button>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const root = document.getElementById('presentation-root');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slide-counter');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const fullscreenIcon = fullscreenBtn.querySelector('i');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            if (index >= totalSlides) { currentSlide = 0; } 
+            else if (index < 0) { currentSlide = totalSlides - 1; } 
+            else { currentSlide = index; }
+
+            slides.forEach((slide) => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function next() { showSlide(currentSlide + 1); }
+        function prev() { showSlide(currentSlide - 1); }
+
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); } 
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); } 
+            else if (e.key === 'f' || e.key === 'F11') { e.preventDefault(); toggleFullScreen(); }
+        });
+
+        function resizePresentation() {
+            if (!document.fullscreenElement) {
+                const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+                root.style.transform = `scale(${scale})`;
+            } else {
+                root.style.transform = 'none';
+            }
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                root.requestFullscreen().catch(err => {
+                    console.error(`Erro ao ativar tela cheia: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        fullscreenBtn.addEventListener('click', toggleFullScreen);
+
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                fullscreenIcon.classList.remove('fa-expand');
+                fullscreenIcon.classList.add('fa-compress');
+            } else {
+                fullscreenIcon.classList.remove('fa-compress');
+                fullscreenIcon.classList.add('fa-expand');
+            }
+            resizePresentation();
+        });
+
+        window.addEventListener('resize', resizePresentation);
+        
+        resizePresentation();
+        showSlide(0);
+    });
+</script>
+
+</body>
+</html>
